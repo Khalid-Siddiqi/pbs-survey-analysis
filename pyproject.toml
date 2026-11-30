@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=64"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,14 +7,14 @@ name = "pbs-survey-analysis"
 version = "0.1.0"
 description = "Reusable tools for analysing Pakistan Bureau of Statistics household survey data (independent, not an official PBS product)"
 readme = "README.md"
-license = { file = "LICENSE" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Khalid Khurshid Siddiqui" }]
 requires-python = ">=3.9"
 dependencies = ["numpy>=1.21", "pandas>=1.3"]
 keywords = ["Pakistan", "household survey", "HIES", "PSLM", "quintiles", "survey weights"]
 classifiers = [
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Intended Audience :: Science/Research",
     "Topic :: Scientific/Engineering",
