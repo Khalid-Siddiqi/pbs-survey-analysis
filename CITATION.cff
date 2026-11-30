@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "PBS Survey Analysis: tools for analysing Pakistan Bureau of Statistics household survey data"
+abstract: >-
+  An independent, community-developed Python library for analysing household
+  survey data published by the Pakistan Bureau of Statistics (PBS). Version 0.1.0
+  provides weighted household consumption quintiles. Not an official PBS product.
+type: software
+authors:
+  - family-names: Siddiqui
+    given-names: Khalid Khurshid
+    affiliation: Al Ghazali University
+    # orcid: https://orcid.org/0000-0000-0000-0000   (add when available)
+version: 0.1.0
+license: MIT
+keywords:
+  - Pakistan
+  - household survey
+  - HIES
+  - PSLM
+  - survey weights
+  - quintiles
+# repository-code: https://github.com/<user>/pbs-survey-analysis   (add when the public repository exists)
+# date-released: YYYY-MM-DD   (add on release)

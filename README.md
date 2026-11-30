@@ -1,0 +1,108 @@
+# PBS Survey Analysis
+
+Reusable Python tools for analysing household survey data published by the **Pakistan Bureau of Statistics (PBS)**, such as the Household Integrated Economic Survey (HIES) and the Pakistan Social and Living Standards Measurement Survey (PSLM).
+
+> **Independent project.** This is a community-developed library. It is **not** an official PBS product and is not endorsed by or affiliated with the Pakistan Bureau of Statistics. PBS microdata are not included; obtain them from PBS under its terms of use.
+
+## Why this library exists
+
+Researchers working with PBS microdata repeat the same steps: applying survey weights, ranking households, building quintiles, and summarising the results. Small differences in these steps produce different numbers that are hard to compare. This library implements them once, transparently and with tests, so that results can be checked and reproduced.
+
+## Who can use it
+
+Economists, students, analysts and journalists working with Pakistani household survey data in Python. You need basic pandas knowledge. The library works on any household-level table, so the column names in your data can be anything.
+
+## Installation
+
+The library is not yet on PyPI. To install it from a local copy:
+
+```bash
+git clone <repository-url> pbs-survey-analysis
+cd pbs-survey-analysis
+python -m pip install -e .
+```
+
+Requirements: Python 3.9 or newer, NumPy and pandas.
+
+## Basic usage
+
+```python
+import pandas as pd
+from pbs_survey_analysis import weighted_quintiles
+
+# one row per household: your own consumption measure and the survey weight
+households = pd.read_csv("my_households.csv")
+
+result = weighted_quintiles(
+    households,
+    welfare="consumption_per_person",   # the measure used to rank households
+    weight="household_weight",           # the household survey weight
+)
+
+result.data        # your rows with a new `quintile` column (1 = poorest, 5 = richest)
+result.thresholds  # the four cut-points on the welfare scale
+result.summary     # weighted households and % of households in each quintile
+```
+
+To make each quintile hold 20% of **people** instead of 20% of households, pass the household size:
+
+```python
+result = weighted_quintiles(households, welfare="consumption_per_person", weight="household_weight",
+                            basis="population", household_size="household_size")
+```
+
+A runnable example with synthetic data is in [`examples/basic_usage.py`](examples/basic_usage.py).
+
+## Functionality in v0.1.0
+
+`weighted_quintiles(df, welfare, weight, basis="households", household_size=None, dropna=False, output_column="quintile")`
+
+- Calculates weighted quintile cut-points (20/40/60/80%).
+- Assigns every household to a quintile.
+- Returns the weighted number and percentage of households in each quintile. It also returns people, when a household size is given, and the welfare minimum, maximum and weighted mean.
+
+## Methodology and assumptions
+
+1. **The welfare measure is yours.** The function ranks households by the column you pass, for example monthly consumption per person. It does not construct consumption, divide by household size, adjust for adult equivalence or prices, or combine consumption with income. Those are separate analytical decisions, so you make them before calling the function and state them when you report results.
+2. **Two bases, never mixed.**
+   - `basis="households"` (default): the household weight is used, and each quintile holds about 20% of weighted households.
+   - `basis="population"`: the weight is household weight × household size, and each quintile holds about 20% of weighted people. Some official reports use this convention, so check which one you are comparing with.
+
+   The summary always reports the percentage of households. With a household size it also reports the percentage of people.
+3. **Cut-points.** Households are sorted by welfare. Cut-point *k* is the smallest welfare value at which the cumulative share of weight reaches 20%, 40%, 60% or 80%. A household belongs to quintile *k* if its welfare is above cut-point *k−1* and at most cut-point *k*. The household that straddles a boundary therefore belongs to the lower quintile.
+4. **Ties.** Households with the same welfare value are always in the same quintile, so results never depend on the order of the rows. When many households share a value at a cut-point, quintile shares can differ from 20%, and a quintile can even be empty. This is reported, not hidden.
+5. **Validation.**
+   - Missing welfare, a missing or zero weight, or a household size of zero or less raises an error. Pass `dropna=True` to exclude such rows; the number excluded is in `result.n_dropped`.
+   - Negative weights and negative welfare always raise an error.
+6. **Point estimates only.** No standard errors or confidence intervals are computed in v0.1.0.
+
+**Not included, by design:** PPP-based classification or "social class" labels. Those require an explicitly chosen PPP conversion factor, reference year and thresholds, and may come in a later release.
+
+## Limitations
+
+- Quintiles only. Other quantile groups, poverty measures and inequality indices are not yet available.
+- No survey-design variance estimation (strata, clusters).
+- No readers for PBS file formats. You load and prepare the data yourself.
+- Tested on synthetic data. On the HIES 2024-25 household data, the cut-points matched an independent calculation exactly. 3 of 30,123 households (those exactly at the boundaries) were assigned differently, because of the boundary rule in point 3.
+
+## Contributing
+
+Contributions are welcome. Please:
+
+1. Open an issue describing the problem or the proposed feature, and the statistical definition it follows.
+2. Keep functions small, documented (docstrings and type hints) and covered by tests with synthetic data.
+3. Never commit PBS microdata or any file derived from it.
+4. Run the tests before submitting:
+
+```bash
+python -m pip install -e ".[dev]"
+python -m pytest
+```
+
+## Citation
+
+If you use this library in research, please cite it. Citation details are in [`CITATION.cff`](CITATION.cff); GitHub shows a "Cite this repository" button when the file is present.
+
+## License
+
+MIT, see [`LICENSE`](LICENSE).
