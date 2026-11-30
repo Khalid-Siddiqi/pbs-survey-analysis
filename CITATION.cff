@@ -4,13 +4,14 @@ title: "PBS Survey Analysis: tools for analysing Pakistan Bureau of Statistics h
 abstract: >-
   An independent, community-developed Python library for analysing household
   survey data published by the Pakistan Bureau of Statistics (PBS). Version 0.1.0
-  provides weighted household consumption quintiles. Not an official PBS product.
+  provides weighted household consumption quintiles, with optional reporting in
+  PPP dollars at a user-supplied rate. Not an official PBS product.
 type: software
 authors:
   - family-names: Siddiqui
     given-names: Khalid Khurshid
     affiliation: Al Ghazali University
-    # orcid: https://orcid.org/0000-0000-0000-0000   (add when available)
+    orcid: "https://orcid.org/0009-0007-6029-8311"
 version: 0.1.0
 license: MIT
 keywords:
@@ -20,5 +21,5 @@ keywords:
   - PSLM
   - survey weights
   - quintiles
-# repository-code: https://github.com/<user>/pbs-survey-analysis   (add when the public repository exists)
+repository-code: "https://github.com/Khalid-Siddiqi/pbs-survey-analysis"
 # date-released: YYYY-MM-DD   (add on release)

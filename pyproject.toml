@@ -20,6 +20,10 @@ classifiers = [
     "Topic :: Scientific/Engineering",
 ]
 
+[project.urls]
+Homepage = "https://github.com/Khalid-Siddiqi/pbs-survey-analysis"
+Issues = "https://github.com/Khalid-Siddiqi/pbs-survey-analysis/issues"
+
 [project.optional-dependencies]
 dev = ["pytest>=7"]
 

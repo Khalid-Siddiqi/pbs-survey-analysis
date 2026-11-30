@@ -17,7 +17,7 @@ Economists, students, analysts and journalists working with Pakistani household 
 The library is not yet on PyPI. To install it from a local copy:
 
 ```bash
-git clone <repository-url> pbs-survey-analysis
+git clone https://github.com/Khalid-Siddiqi/pbs-survey-analysis.git
 cd pbs-survey-analysis
 python -m pip install -e .
 ```
@@ -51,15 +51,33 @@ result = weighted_quintiles(households, welfare="consumption_per_person", weight
                             basis="population", household_size="household_size")
 ```
 
+### Values in PPP dollars
+
+Pass your purchasing-power-parity conversion rate, in local currency per PPP dollar, to see all values in PPP dollars:
+
+```python
+result = weighted_quintiles(households, welfare="consumption_per_person", weight="household_weight",
+                            ppp_rate=67.96)   # your rate: rupees per PPP dollar
+result.currency    # "PPP $"
+result.thresholds  # cut-points in PPP dollars
+result.summary     # welfare_min / welfare_max / welfare_mean in PPP dollars
+result.data        # adds a consumption_per_person_ppp column
+```
+
+- The library has **no built-in rate**. The rate, its reference year and any price adjustment (for example a PPP for a base year moved to survey prices with the CPI) are your choice, and you should report them.
+- The quintiles themselves do not change, because dividing every value by the same rate keeps every household's rank.
+- The time period does not change either: a monthly value becomes PPP dollars per month. For dollars per day, divide your welfare column by the number of days first, e.g. `df["cons_pp_day"] = df["cons_pp_month"] / (365 / 12)`.
+
 A runnable example with synthetic data is in [`examples/basic_usage.py`](examples/basic_usage.py).
 
 ## Functionality in v0.1.0
 
-`weighted_quintiles(df, welfare, weight, basis="households", household_size=None, dropna=False, output_column="quintile")`
+`weighted_quintiles(df, welfare, weight, basis="households", household_size=None, dropna=False, output_column="quintile", ppp_rate=None)`
 
 - Calculates weighted quintile cut-points (20/40/60/80%).
 - Assigns every household to a quintile.
 - Returns the weighted number and percentage of households in each quintile. It also returns people, when a household size is given, and the welfare minimum, maximum and weighted mean.
+- Optionally reports all values in PPP dollars, using a conversion rate you supply.
 
 ## Methodology and assumptions
 
@@ -76,7 +94,9 @@ A runnable example with synthetic data is in [`examples/basic_usage.py`](example
    - Negative weights and negative welfare always raise an error.
 6. **Point estimates only.** No standard errors or confidence intervals are computed in v0.1.0.
 
-**Not included, by design:** PPP-based classification or "social class" labels. Those require an explicitly chosen PPP conversion factor, reference year and thresholds, and may come in a later release.
+7. **PPP dollars.** With `ppp_rate`, every value is divided by the rate you give. This changes only the unit of the reported values; quintiles, percentages and counts are unchanged.
+
+**Not included, by design:** dollar-a-day thresholds or "social class" labels, such as "$3 a day". Those need explicitly chosen and justified lines, and may come in a later release.
 
 ## Limitations
 

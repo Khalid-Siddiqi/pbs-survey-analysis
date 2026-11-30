@@ -41,6 +41,9 @@ class QuintileResult:
         basis: "households" or "population".
         n_dropped: Rows excluded because ``dropna=True`` and a value was missing or
             a weight was zero.
+        currency: Unit of ``thresholds`` and the welfare columns of ``summary``:
+            "local currency" (as in the input) or "PPP $" when ``ppp_rate`` was given.
+        ppp_rate: The conversion rate used (local currency per PPP dollar), or None.
     """
 
     data: pd.DataFrame
@@ -48,6 +51,8 @@ class QuintileResult:
     summary: pd.DataFrame
     basis: str
     n_dropped: int = 0
+    currency: str = "local currency"
+    ppp_rate: float | None = None
 
 
 def _check_columns(df: pd.DataFrame, columns: dict[str, str | None]) -> None:
@@ -86,6 +91,7 @@ def weighted_quintiles(
     household_size: str | None = None,
     dropna: bool = False,
     output_column: str = "quintile",
+    ppp_rate: float | None = None,
 ) -> QuintileResult:
     """Classify households into weighted consumption quintiles.
 
@@ -104,6 +110,13 @@ def weighted_quintiles(
             If True, those rows are excluded and counted in ``n_dropped``.
             Negative weights and negative welfare always raise an error.
         output_column: Name of the quintile column added to the data.
+        ppp_rate: Optional purchasing-power-parity conversion rate, in local currency
+            per PPP dollar (for example 67.96 rupees per dollar). When given, the
+            cut-points and the welfare columns of the summary are reported in PPP
+            dollars, and a column ``<welfare>_ppp`` is added to the data. Quintile
+            membership does not change. The library has no built-in rate: you choose
+            the rate, its reference year and its price adjustment, and should report
+            them. The welfare period is unchanged (a monthly value stays monthly).
 
     Returns:
         A :class:`QuintileResult`.
@@ -121,6 +134,12 @@ def weighted_quintiles(
     _check_columns(df, {"welfare": welfare, "weight": weight, "household_size": household_size})
     if output_column in df.columns:
         raise ValueError(f"The data already has a column named {output_column!r}; choose another output_column.")
+    if ppp_rate is not None:
+        if isinstance(ppp_rate, bool) or not isinstance(ppp_rate, (int, float, np.number)) \
+                or not np.isfinite(ppp_rate) or ppp_rate <= 0:
+            raise ValueError(f"ppp_rate must be a positive number (local currency per PPP dollar), not {ppp_rate!r}.")
+        if f"{welfare}_ppp" in df.columns:
+            raise ValueError(f"The data already has a column named {welfare + '_ppp'!r}.")
 
     used = [c for c in (welfare, weight, household_size) if c is not None]
     data = df.copy()
@@ -153,24 +172,33 @@ def weighted_quintiles(
     # side="left": a value equal to a cut-point belongs to the lower quintile
     data[output_column] = np.searchsorted(thresholds, values, side="left") + 1
 
-    summary = _summarise(data, output_column, welfare, hh_w, rank_w, household_size)
+    # reporting unit: dividing by one positive rate keeps every household's rank, so quintiles are unchanged
+    currency = "PPP $" if ppp_rate is not None else "local currency"
+    scale = 1.0 / ppp_rate if ppp_rate is not None else 1.0
+    if ppp_rate is not None:
+        data[f"{welfare}_ppp"] = values * scale
+
+    summary = _summarise(data, output_column, values * scale, hh_w, rank_w, household_size)
     return QuintileResult(
         data=data,
-        thresholds=pd.Series(thresholds, index=["Q1/Q2", "Q2/Q3", "Q3/Q4", "Q4/Q5"], name=f"{welfare} cut-point"),
+        thresholds=pd.Series(thresholds * scale, index=["Q1/Q2", "Q2/Q3", "Q3/Q4", "Q4/Q5"],
+                             name=f"{welfare} cut-point ({currency})"),
         summary=summary,
         basis=basis,
         n_dropped=n_dropped,
+        currency=currency,
+        ppp_rate=float(ppp_rate) if ppp_rate is not None else None,
     )
 
 
-def _summarise(data: pd.DataFrame, q: str, welfare: str, hh_w: np.ndarray, rank_w: np.ndarray,
+def _summarise(data: pd.DataFrame, q: str, x: np.ndarray, hh_w: np.ndarray, rank_w: np.ndarray,
                household_size: str | None) -> pd.DataFrame:
     """Weighted households (and people) and welfare range for each quintile 1-5.
 
-    welfare_mean is weighted with the same weight used for ranking: the household
-    weight for basis="households", household weight x size for basis="population".
+    ``x`` is the welfare value of each row in the reporting unit. welfare_mean is
+    weighted with the same weight used for ranking: the household weight for
+    basis="households", household weight x size for basis="population".
     """
-    x = data[welfare].to_numpy(float)
     frame = pd.DataFrame({"quintile": data[q].to_numpy(), "households": hh_w, "welfare": x,
                           "rank_w": rank_w, "rank_wx": rank_w * x})
     if household_size is not None:

@@ -81,6 +81,26 @@ def test_population_basis_requires_household_size():
         weighted_quintiles(households(), welfare="cons_pp", weight="w", basis="population")
 
 
+# --------------------------------------------------------------------------------------- PPP dollars
+def test_ppp_rate_converts_values_but_not_quintiles():
+    df = households(10)
+    local = weighted_quintiles(df, welfare="cons_pp", weight="w")
+    ppp = weighted_quintiles(df, welfare="cons_pp", weight="w", ppp_rate=50.0)
+    assert ppp.data.quintile.tolist() == local.data.quintile.tolist()
+    assert ppp.thresholds.tolist() == pytest.approx([40, 80, 120, 160])          # 2000/50, 4000/50, ...
+    assert ppp.summary.welfare_mean.tolist() == pytest.approx((local.summary.welfare_mean / 50).tolist())
+    assert ppp.data.cons_pp_ppp.tolist() == pytest.approx((df.cons_pp / 50).tolist())
+    assert ppp.summary.pct_households.tolist() == local.summary.pct_households.tolist()
+    assert (ppp.currency, ppp.ppp_rate) == ("PPP $", 50.0)
+    assert (local.currency, local.ppp_rate) == ("local currency", None)
+
+
+@pytest.mark.parametrize("bad_rate", [0, -67.96, float("nan"), float("inf"), "67.96", True])
+def test_invalid_ppp_rate_raises(bad_rate):
+    with pytest.raises(ValueError, match="ppp_rate must be a positive number"):
+        weighted_quintiles(households(), welfare="cons_pp", weight="w", ppp_rate=bad_rate)
+
+
 # --------------------------------------------------------------------------------------- missing and invalid values
 def test_missing_consumption_raises_unless_dropna():
     df = households(10)

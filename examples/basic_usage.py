@@ -33,3 +33,13 @@ pop = weighted_quintiles(households, welfare="consumption_per_person", weight="h
                          basis="population", household_size="household_size")
 print("\nBasis:", pop.basis)
 print(pop.summary[["pct_households", "pct_people"]].round(1).to_string())
+
+# 3. the same quintiles, with values shown in PPP dollars per person per day.
+#    ILLUSTRATIVE rate only: use the rate, reference year and price adjustment that fit your study, and report them.
+ILLUSTRATIVE_RATE = 67.96                                    # local currency per PPP dollar
+households["consumption_per_person_day"] = households.consumption_per_person / (365 / 12)
+ppp = weighted_quintiles(households, welfare="consumption_per_person_day", weight="household_weight",
+                         ppp_rate=ILLUSTRATIVE_RATE)
+print(f"\nCut-points in {ppp.currency} per person per day (rate {ppp.ppp_rate}):")
+print(ppp.thresholds.round(2).to_string())
+print(ppp.summary[["pct_households", "welfare_min", "welfare_max", "welfare_mean"]].round(2).to_string())
