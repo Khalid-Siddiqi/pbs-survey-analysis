@@ -4,5 +4,5 @@ An independent, community project. It is not an official PBS product and is not 
 """
 from pbs_survey_analysis.consumption import QuintileResult, weighted_quintiles
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = ["weighted_quintiles", "QuintileResult", "__version__"]

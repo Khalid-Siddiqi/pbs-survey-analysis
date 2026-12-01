@@ -5,6 +5,8 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-01
+
 ### Added
 - Contributor guide, code of conduct, issue and pull request templates.
 - GitHub Actions: tests on every push and pull request; publishing to PyPI when a GitHub release is published.

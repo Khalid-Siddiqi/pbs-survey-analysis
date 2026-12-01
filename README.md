@@ -74,7 +74,7 @@ result.data        # adds a consumption_per_person_ppp column
 
 A runnable example with synthetic data is in [`examples/basic_usage.py`](examples/basic_usage.py).
 
-## Functionality in v0.1.0
+## Functionality in v0.1.1
 
 `weighted_quintiles(df, welfare, weight, basis="households", household_size=None, dropna=False, output_column="quintile", ppp_rate=None)`
 
@@ -96,7 +96,7 @@ A runnable example with synthetic data is in [`examples/basic_usage.py`](example
 5. **Validation.**
    - Missing welfare, a missing or zero weight, or a household size of zero or less raises an error. Pass `dropna=True` to exclude such rows; the number excluded is in `result.n_dropped`.
    - Negative weights and negative welfare always raise an error.
-6. **Point estimates only.** No standard errors or confidence intervals are computed in v0.1.0.
+6. **Point estimates only.** No standard errors or confidence intervals are computed in v0.1.1.
 
 7. **PPP dollars.** With `ppp_rate`, every value is divided by the rate you give. This changes only the unit of the reported values; quintiles, percentages and counts are unchanged.
 
@@ -122,7 +122,7 @@ Tests run automatically on every pull request. Please follow the [Code of Conduc
 
 If you use this library in research, please cite it:
 
-> Siddiqui, K. K. (2026). *PBS Survey Analysis: tools for analysing Pakistan Bureau of Statistics household survey data* (Version 0.1.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24703079
+> Siddiqui, K. K. (2026). *PBS Survey Analysis: tools for analysing Pakistan Bureau of Statistics household survey data* (Version 0.1.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24703079
 
 The DOI above always points to the latest version; each release also has its own DOI on [Zenodo](https://doi.org/10.5281/zenodo.24703079). Full citation details are in [`CITATION.cff`](CITATION.cff), and GitHub's "Cite this repository" button uses that file.
 

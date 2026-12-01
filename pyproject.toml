@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pbs-survey-analysis"
-version = "0.1.0"
+version = "0.1.1"
 description = "Reusable tools for analysing Pakistan Bureau of Statistics household survey data (independent, not an official PBS product)"
 readme = "README.md"
 license = "MIT"
