@@ -11,7 +11,7 @@ Thank you for helping. Everyone is welcome: economists, students, analysts and p
 
 ## Setting up the project
 
-You need Python 3.9 or newer and Git.
+You need Python 3.10 or newer and Git.
 
 ```bash
 # 1. Fork the repository on GitHub (button at the top right), then download your fork

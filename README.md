@@ -26,7 +26,7 @@ pip install pbs-survey-analysis
 
 To work on the code itself, see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-Requirements: Python 3.9 or newer, NumPy and pandas.
+Requirements: Python 3.10 or newer, NumPy and pandas.
 
 ## Basic usage
 

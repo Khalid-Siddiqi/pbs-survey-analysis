@@ -8,6 +8,10 @@ All notable changes to this project are recorded here. The format follows
 ### Added
 - Contributor guide, code of conduct, issue and pull request templates.
 - GitHub Actions: tests on every push and pull request; publishing to PyPI when a GitHub release is published.
+- Zenodo DOI (10.5281/zenodo.24703079) in the README and CITATION.cff.
+
+### Changed
+- Minimum Python version is now 3.10 (Python 3.9 reached end of life in October 2025).
 
 ## [0.1.0] - 2026-11-30
 
