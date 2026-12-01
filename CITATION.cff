@@ -13,6 +13,7 @@ authors:
     affiliation: Al Ghazali University
     orcid: "https://orcid.org/0009-0007-6029-8311"
 version: 0.1.0
+doi: 10.5281/zenodo.24703079        # concept DOI: all versions (0.1.0 itself is 10.5281/zenodo.24703080)
 license: MIT
 keywords:
   - Pakistan

@@ -4,6 +4,7 @@
 [![Python](https://img.shields.io/pypi/pyversions/pbs-survey-analysis)](https://pypi.org/project/pbs-survey-analysis/)
 [![Tests](https://github.com/Khalid-Siddiqi/pbs-survey-analysis/actions/workflows/tests.yml/badge.svg)](https://github.com/Khalid-Siddiqi/pbs-survey-analysis/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24703079.svg)](https://doi.org/10.5281/zenodo.24703079)
 
 Reusable Python tools for analysing household survey data published by the **Pakistan Bureau of Statistics (PBS)**, such as the Household Integrated Economic Survey (HIES) and the Pakistan Social and Living Standards Measurement Survey (PSLM).
 
@@ -119,7 +120,11 @@ Tests run automatically on every pull request. Please follow the [Code of Conduc
 
 ## Citation
 
-If you use this library in research, please cite it. Citation details are in [`CITATION.cff`](CITATION.cff); GitHub shows a "Cite this repository" button when the file is present.
+If you use this library in research, please cite it:
+
+> Siddiqui, K. K. (2026). *PBS Survey Analysis: tools for analysing Pakistan Bureau of Statistics household survey data* (Version 0.1.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24703079
+
+The DOI above always points to the latest version; each release also has its own DOI on [Zenodo](https://doi.org/10.5281/zenodo.24703079). Full citation details are in [`CITATION.cff`](CITATION.cff), and GitHub's "Cite this repository" button uses that file.
 
 ## License
 

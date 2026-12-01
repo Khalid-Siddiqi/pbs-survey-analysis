@@ -3,7 +3,7 @@
 # Uses PyPI "Trusted Publishing": PyPI trusts this workflow in this repository, so no
 # API token is stored anywhere. One-time setup on pypi.org: project page -> Manage ->
 # Publishing -> add a GitHub publisher (owner Khalid-Siddiqi, repository
-# pbs-survey-analysis, workflow publish.yml, environment pypi).
+# pbs-survey-analysis, workflow publish.yaml, environment pypi).
 name: Publish to PyPI
 
 on:
