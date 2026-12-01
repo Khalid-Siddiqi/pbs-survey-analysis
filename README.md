@@ -1,5 +1,10 @@
 # PBS Survey Analysis
 
+[![PyPI](https://img.shields.io/pypi/v/pbs-survey-analysis)](https://pypi.org/project/pbs-survey-analysis/)
+[![Python](https://img.shields.io/pypi/pyversions/pbs-survey-analysis)](https://pypi.org/project/pbs-survey-analysis/)
+[![Tests](https://github.com/Khalid-Siddiqi/pbs-survey-analysis/actions/workflows/tests.yml/badge.svg)](https://github.com/Khalid-Siddiqi/pbs-survey-analysis/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 Reusable Python tools for analysing household survey data published by the **Pakistan Bureau of Statistics (PBS)**, such as the Household Integrated Economic Survey (HIES) and the Pakistan Social and Living Standards Measurement Survey (PSLM).
 
 > **Independent project.** This is a community-developed library. It is **not** an official PBS product and is not endorsed by or affiliated with the Pakistan Bureau of Statistics. PBS microdata are not included; obtain them from PBS under its terms of use.
@@ -14,13 +19,11 @@ Economists, students, analysts and journalists working with Pakistani household 
 
 ## Installation
 
-The library is not yet on PyPI. To install it from a local copy:
-
 ```bash
-git clone https://github.com/Khalid-Siddiqi/pbs-survey-analysis.git
-cd pbs-survey-analysis
-python -m pip install -e .
+pip install pbs-survey-analysis
 ```
+
+To work on the code itself, see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 Requirements: Python 3.9 or newer, NumPy and pandas.
 
@@ -107,17 +110,12 @@ A runnable example with synthetic data is in [`examples/basic_usage.py`](example
 
 ## Contributing
 
-Contributions are welcome. Please:
+Contributions of every size are welcome, from fixing a typo to adding a new analysis. [`CONTRIBUTING.md`](CONTRIBUTING.md) explains how to set up the project, run the tests and open a pull request. Good places to start:
 
-1. Open an issue describing the problem or the proposed feature, and the statistical definition it follows.
-2. Keep functions small, documented (docstrings and type hints) and covered by tests with synthetic data.
-3. Never commit PBS microdata or any file derived from it.
-4. Run the tests before submitting:
+- [Report a bug or suggest a feature](https://github.com/Khalid-Siddiqi/pbs-survey-analysis/issues/new/choose)
+- Issues labelled [`good first issue`](https://github.com/Khalid-Siddiqi/pbs-survey-analysis/labels/good%20first%20issue)
 
-```bash
-python -m pip install -e ".[dev]"
-python -m pytest
-```
+Tests run automatically on every pull request. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Citation
 

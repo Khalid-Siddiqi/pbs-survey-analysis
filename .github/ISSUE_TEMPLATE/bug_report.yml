@@ -1,0 +1,34 @@
+name: Bug report
+description: Something does not work as documented, or a result looks wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting! Please do not paste PBS microdata. A few lines of made-up data that show the problem are ideal.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what did you get instead?
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Code that shows the problem
+      description: A short, self-contained example with synthetic data.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Error message or output
+      render: text
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Output of `python -c "import pbs_survey_analysis, pandas, sys; print(pbs_survey_analysis.__version__, pandas.__version__, sys.version)"`
+    validations:
+      required: true

@@ -1,0 +1,31 @@
+name: Feature request
+description: Suggest a new analysis or an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do?
+      description: Describe the analysis or task, for example "deciles instead of quintiles" or "poverty headcount".
+    validations:
+      required: true
+  - type: textarea
+    id: definition
+    attributes:
+      label: Statistical definition
+      description: How should it be calculated? Please give a reference (a PBS report, World Bank or other methodology) if you can.
+  - type: dropdown
+    id: survey
+    attributes:
+      label: Which survey is this for?
+      options:
+        - HIES
+        - PSLM
+        - Any household survey
+        - Other
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contributing
+      options:
+        - label: I would like to help implement this

@@ -166,6 +166,14 @@ def test_existing_output_column_raises():
         weighted_quintiles(df, welfare="cons_pp", weight="w")
 
 
+def test_version_matches_package_metadata():
+    # pyproject.toml and __init__.py must carry the same version, or a release would be mislabelled
+    from importlib.metadata import version
+
+    import pbs_survey_analysis
+    assert pbs_survey_analysis.__version__ == version("pbs-survey-analysis")
+
+
 def test_not_a_dataframe_raises():
     with pytest.raises(TypeError, match="DataFrame"):
         weighted_quintiles([1, 2, 3], welfare="x", weight="w")
